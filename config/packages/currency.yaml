@@ -1,0 +1,38 @@
+parameters:
+    app.currency_config:
+        -
+            code: 'EUR'
+            name: 'Euro'
+            supports_buying: true
+            buy_difference: 0.15
+            sell_difference: 0.11
+        -
+            code: 'USD'
+            name: 'US Dollar'
+            supports_buying: true
+            buy_difference: 0.15
+            sell_difference: 0.11
+        -
+            code: 'CZK'
+            name: 'Czech Koruna'
+            supports_buying: false
+            buy_difference: 0
+            sell_difference: 0.2
+        -
+            code: 'IDR'
+            name: 'Indonesian Rupiah'
+            supports_buying: false
+            buy_difference: 0
+            sell_difference: 0.2
+        -
+            code: 'BRL'
+            name: 'Brazilian Real'
+            supports_buying: false
+            buy_difference: 0
+            sell_difference: 0.2
+
+services:
+    App\Currency\CurrencyConfigProvider:
+        arguments:
+            $configuration: '%app.currency_config%'
+
