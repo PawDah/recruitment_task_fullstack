@@ -4,9 +4,15 @@
 #  methods:  GET
 #
 
-setupcheck:
-    path: /api/setup-check
-    controller: App\Controller\DefaultController::setupCheck
+currency_list:
+    path: /api/currencies
+    controller: App\Controller\CurrencyController::list
+    methods: [GET]
+
+currency_history:
+    path: /api/currencies/{code}/history
+    controller: App\Controller\CurrencyController::history
+    methods: [GET]
 
 index:
     path: /{wildcard}

@@ -4,6 +4,37 @@
 # Put parameters here that don't need to change on each machine where the app is deployed
 # https://symfony.com/doc/current/best_practices/configuration.html#application-related-configuration
 parameters:
+    app.currency_config:
+        -
+            code: 'EUR'
+            name: 'Euro'
+            supports_buying: true
+            buy_difference: 0.15
+            sell_difference: 0.11
+        -
+            code: 'USD'
+            name: 'US Dollar'
+            supports_buying: true
+            buy_difference: 0.15
+            sell_difference: 0.11
+        -
+            code: 'CZK'
+            name: 'Czech Koruna'
+            supports_buying: false
+            buy_difference: 0
+            sell_difference: 0.2
+        -
+            code: 'IDR'
+            name: 'Indonesian Rupiah'
+            supports_buying: false
+            buy_difference: 0
+            sell_difference: 0.2
+        -
+            code: 'BRL'
+            name: 'Brazilian Real'
+            supports_buying: false
+            buy_difference: 0
+            sell_difference: 0.2
 
 services:
     # default configuration for services in *this* file
@@ -28,3 +59,18 @@ services:
 
     # add more service definitions when explicit configuration is needed
     # please note that last definitions always *replace* previous ones
+
+    nbp.http_client:
+        class: GuzzleHttp\Client
+        arguments:
+            - { base_uri: 'https://api.nbp.pl/api/' }
+
+    GuzzleHttp\ClientInterface: '@nbp.http_client'
+
+    App\Currency\CurrencyRateService:
+        arguments:
+            $cache: '@cache.app'
+
+    App\Currency\CurrencyConfigProvider:
+        arguments:
+            $configuration: '%app.currency_config%'
